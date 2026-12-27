@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#ffffff" />
+    <meta name="color-scheme" content="light" />
+    <title>社媒无忧 · 智能数据工具平台</title>
+    <!-- 首屏防黑闪（2026-12-23）：styles.css 里旧宣发页默认深色 --bg 会在 React 挂载前把 body 刷成 #020202，
+         这里在 HTML 解析阶段先把底色定为白色；只有旧宣发页（/catalog、/architecture、/cases）保留深色底。 -->
+    <style>
+      html, body { margin: 0; background: #ffffff; }
+      #root { min-height: 100vh; background: inherit; }
+      html.dwy-legacy, html.dwy-legacy body { background: #020202; }
+    </style>
+    <script>
+      try {
+        if (/\/(catalog|architecture|cases)(\/|$)/.test(location.pathname)) {
+          document.documentElement.classList.add("dwy-legacy");
+        }
+      } catch (e) {}
+    </script>
+    <meta name="robots" content="index,follow,noai,noimageai" />
+    <meta
+      name="description"
+      content="社媒无忧：面向抖音与 B 站的内容数据工具平台。评论、弹幕、视频与账号详情 Action 即开即用，支持 API 接入与桌面端批量采集。"
+    />
+    <link rel="icon" type="image/svg+xml" href="/shemeiwuyou-web/favicon.svg" />
+    <script type="module" crossorigin src="/shemeiwuyou-web/assets/index-t8uiLm40.js"></script>
+    <link rel="stylesheet" crossorigin href="/shemeiwuyou-web/assets/index-BW9z0fXY.css">
+  </head>
+  <body>
+    <div id="root"></div>
+  </body>
+</html>
